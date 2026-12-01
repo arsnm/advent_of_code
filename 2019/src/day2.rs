@@ -1,16 +1,9 @@
-use std::fs;
 use std::str::FromStr;
 use std::vec::Vec;
 
-fn get_contents() -> String {
-    let input_path = "./input";
-    fs::read_to_string(input_path).unwrap()
-}
-
-fn lvl_1() -> u64 {
-    let contents = get_contents();
-
-    let mut code: Vec<u64> = contents
+#[aoc(day2, part1)]
+fn part1(input: &str) -> u64 {
+    let mut code: Vec<u64> = input
         .trim()
         .split(',')
         .map(|s| s.trim())
@@ -41,9 +34,9 @@ fn lvl_1() -> u64 {
     }
 }
 
-fn lvl_2() -> u64 {
-    let contents = get_contents();
-    let code: Vec<u64> = contents
+#[aoc(day2, part2)]
+fn part2(input: &str) -> u64 {
+    let code: Vec<u64> = input
         .trim()
         .split(',')
         .map(|s| s.trim())
@@ -79,9 +72,4 @@ fn lvl_2() -> u64 {
         }
         panic!("Error, solution not found.")
     }
-}
-
-fn main() {
-    println!("day-02:1 - Result: {}", lvl_1());
-    println!("day-02:2 - Result: {}", lvl_2());
 }

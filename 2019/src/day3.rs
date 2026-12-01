@@ -1,14 +1,8 @@
 use std::{
     collections::{HashMap, HashSet},
-    fs,
     str::FromStr,
     vec::Vec,
 };
-
-fn get_contents() -> String {
-    let input_path = "./input";
-    fs::read_to_string(input_path).unwrap()
-}
 
 pub struct Mov {
     dx: i64,
@@ -44,9 +38,9 @@ impl Point {
     }
 }
 
-fn lvl_1() -> u64 {
-    let contents = get_contents();
-    let wires: Vec<&str> = contents.split('\n').filter(|l| !l.is_empty()).collect();
+#[aoc(day3, part1)]
+fn part1(input: &str) -> u64 {
+    let wires: Vec<&str> = input.split('\n').filter(|l| !l.is_empty()).collect();
     let wire1: Vec<Mov> = wires[0].split(',').map(|m| Mov::new(m)).collect();
     let wire2: Vec<Mov> = wires[1].split(',').map(|m| Mov::new(m)).collect();
 
@@ -83,9 +77,9 @@ fn lvl_1() -> u64 {
     intersections[0].dist() as u64
 }
 
-fn lvl_2() -> u64 {
-    let contents = get_contents();
-    let wires: Vec<&str> = contents.split('\n').filter(|l| !l.is_empty()).collect();
+#[aoc(day3, part2)]
+fn part2(input: &str) -> u64 {
+    let wires: Vec<&str> = input.split('\n').filter(|l| !l.is_empty()).collect();
     let wire1: Vec<Mov> = wires[0].split(',').map(|m| Mov::new(m)).collect();
     let wire2: Vec<Mov> = wires[1].split(',').map(|m| Mov::new(m)).collect();
 
@@ -128,9 +122,4 @@ fn lvl_2() -> u64 {
 
     let _ = intersections_steps.sort();
     intersections_steps[0] as u64
-}
-
-fn main() {
-    println!("day-02:1 - Result: {}", lvl_1());
-    println!("day-02:2 - Result: {}", lvl_2());
 }

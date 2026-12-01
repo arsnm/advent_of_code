@@ -1,6 +1,7 @@
 [alias]
 rd = "run -- --day"
 rrd = "run --release -- --day"
+rra = "run --release -- --all"
 rs = "run -- --input input/sample.txt --day"
 rrs = "run --release -- --input input/sample.txt --day"
 rtiming = "run --release -- --timing --day"
