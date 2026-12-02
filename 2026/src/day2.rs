@@ -34,12 +34,13 @@ fn part1(input: &str) -> u32 {
 fn part2(input: &str) -> u32 {
     let input = input.trim();
     let len = input.len() as u32;
-    let mut seen = [false; 6];
-    for c in input.chars() {
-        if !seen[id(c) as usize] {
-            seen[id(c) as usize] = true
-        }
-    }
-    let seen_count = seen.into_iter().filter(|&b| b).count() as u32;
-    6 * len - seen_count
+
+    let min_non_r = input.chars().map(id).filter(|&i| i > 0).min();
+
+    let loss = match min_non_r {
+        Some(min_id) => 6 - min_id,
+        None => 0,
+    };
+
+    6 * len - loss
 }
