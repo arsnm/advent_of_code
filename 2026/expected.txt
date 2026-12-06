@@ -2,3 +2,13 @@ Day 1 - part 1: 239018234
 Day 1 - part 2: 136246968
 Day 2 - part 1: 3529
 Day 2 - part 2: 5815
+Day 3 - part 1: 418
+Day 3 - part 1 — sparse: 418
+Day 3 - part 2: 2544
+Day 4 - part 1: 8019
+Day 4 - part 1 — faster: 8019
+Day 4 - part 2: 1561
+Day 5 - part 1: 17676
+Day 5 - part 2: 40180768
+Day 6 - part 1: 625
+Day 6 - part 2: 0
